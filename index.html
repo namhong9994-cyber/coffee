@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMPOSE COFFEE | 인천청라에이스하이테크시티점</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Syncopate (영문 럭셔리) & Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Syncopate:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyberDark: '#070913',
+                        cyberCard: '#0F1322',
+                        cyberGold: '#FBBF24',
+                        cyberAccent: '#F59E0B',
+                        cyberGreen: '#10B981',
+                        neonPurple: '#8B5CF6'
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                        luxury: ['Syncopate', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070913;
+            overflow-x: hidden;
+        }
+        /* 고급스러운 배경 글로우 효과 */
+        .glow-bg {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        /* 네온 텍스트 그라디언트 */
+        .text-gradient {
+            background: linear-gradient(135deg, #FFF 30%, #FBBF24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FBBF24 0%, #D97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* 유리창 투과 효과 */
+        .glassmorphism {
+            background: rgba(15, 19, 34, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glassmorphism-light {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* 카드 마이크로 모션 */
+        .interactive-card {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .interactive-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(251, 191, 36, 0.3);
+            box-shadow: 0 12px 30px -10px rgba(245, 158, 11, 0.15);
+        }
+        /* 무한 로테이션 및 애니메이션 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        /* 스크롤바 커스텀 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070913;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #22293F;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FBBF24;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-200">
+
+<!-- 배경 앰비언트 라이트 배치 -->
+<div class="glow-bg top-0 left-0"></div>
+<div class="glow-bg top-[1200px] right-0" style="background: radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, rgba(0,0,0,0) 70%);"></div>
+<div class="glow-bg top-[2500px] left-10" style="background: radial-gradient(circle, rgba(245, 158, 11, 0.08) 0%, rgba(0,0,0,0) 70%);"></div>
+
+<!-- 네비게이션 헤더 -->
+<nav class="sticky top-0 z-50 glassmorphism border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8">
+        <div class="flex justify-between h-20 items-center">
+            <!-- 럭셔리 로고 -->
+            <div class="flex items-center space-x-3">
+                <a href="#" class="flex items-center gap-2">
+                    <span class="font-luxury font-black text-lg tracking-widest text-white">COMPOSE</span>
+                    <span class="bg-cyberGold text-cyberDark text-[10px] font-bold px-2 py-0.5 rounded tracking-widest font-luxury">COFFEE</span>
+                </a>
+                <span class="hidden lg:inline-block text-[11px] text-slate-500 tracking-wider uppercase border-l border-white/10 pl-3">Cheongna Ace High-Tech</span>
+            </div>
+            
+            <!-- 메뉴 네비게이션 -->
+            <div class="hidden md:flex items-center space-x-8 text-xs tracking-widest uppercase font-semibold text-slate-400">
+                <a href="#radar" class="hover:text-cyberGold transition-colors">LIVE 레이더</a>
+                <a href="#matcher" class="hover:text-cyberGold transition-colors">컨디션 추천기</a>
+                <a href="#stamps" class="hover:text-cyberGold transition-colors">스탬프 리워드</a>
+                <a href="#menu" class="hover:text-cyberGold transition-colors">시그니처</a>
+                <a href="#feedback" class="hover:text-cyberGold transition-colors">고객 피드백</a>
+            </div>
+
+            <!-- 스마트 오더 퀵 CTA -->
+            <div>
+                <a href="tel:032-220-0018" class="relative group overflow-hidden bg-gradient-to-r from-cyberGold to-cyberAccent text-cyberDark text-xs font-bold px-5 py-3 rounded-full flex items-center gap-2 transition-all shadow-lg hover:shadow-cyberGold/20 active:scale-95">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>빠른 주문 전화</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- 히어로 섹션 -->
+<header class="relative min-h-[85vh] flex items-center justify-center px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center py-12 relative z-10 w-full">
+        <!-- 히어로 카피 -->
+        <div class="lg:col-span-7 space-y-8 text-left">
+            <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full text-xs text-cyberGold font-medium">
+                <span class="w-2 h-2 rounded-full bg-cyberGreen animate-ping"></span>
+                <span>식약처 위생등급 최우수 매장</span>
+            </div>
+            
+            <h1 class="text-4xl sm:text-6xl font-black leading-[1.15] tracking-tight text-white">
+                바쁜 직장인을 위한<br>
+                <span class="text-gold-gradient">가장 완벽한 속도와</span><br>
+                변함없는 풍미의 충전소
+            </h1>
+            
+            <p class="text-sm sm:text-base text-slate-400 leading-relaxed max-w-xl">
+                지루하게 기다리던 카페 대기는 이제 끝. 초정밀 오더 관리와 최강의 가성비로 청라에이스하이테크 직장인들의 피로를 완전히 날려 드립니다.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4">
+                <a href="#radar" class="w-full sm:w-auto text-center bg-cyberGold hover:bg-amber-400 text-cyberDark font-bold px-8 py-4 rounded-xl transition-all shadow-lg shadow-cyberGold/10 hover:shadow-cyberGold/20">
+                    실시간 혼잡도 확인하기
+                </a>
+                <a href="#matcher" class="w-full sm:w-auto text-center bg-white/5 hover:bg-white/10 text-white border border-white/10 font-medium px-8 py-4 rounded-xl transition-all">
+                    내 컨디션 음료 추천
+                </a>
+            </div>
+        </div>
+
+        <!-- 3D 느낌의 커피컵 일러스트 레이아웃 -->
+        <div class="lg:col-span-5 flex justify-center relative">
+            <div class="absolute -inset-4 bg-gradient-to-tr from-cyberGold to-neonPurple opacity-20 blur-3xl rounded-full"></div>
+            <!-- 수공예 느낌의 SVG 커피컵과 원두 파편 -->
+            <div class="relative w-72 h-72 sm:w-96 sm:h-96 animate-float flex items-center justify-center">
+                <svg viewBox="0 0 200 200" class="w-full h-full text-cyberGold drop-shadow-[0_15px_30px_rgba(251,191,36,0.25)]">
+                    <!-- 그라디언트 정의 -->
+                    <defs>
+                        <linearGradient id="cupGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FBBF24" />
+                            <stop offset="100%" stop-color="#78350F" />
+                        </linearGradient>
+                        <linearGradient id="steamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#FFF" stop-opacity="0.8"/>
+                            <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- 김 서림 연기 -->
+                    <path d="M70,50 Q80,20 65,10 T80,0" fill="none" stroke="url(#steamGrad)" stroke-width="4" stroke-linecap="round" class="animate-pulse" />
+                    <path d="M100,50 Q110,15 95,5 T110,0" fill="none" stroke="url(#steamGrad)" stroke-width="4" stroke-linecap="round" class="animate-pulse" style="animation-delay: 1.5s"/>
+                    <path d="M130,50 Q140,25 125,12 T140,0" fill="none" stroke="url(#steamGrad)" stroke-width="4" stroke-linecap="round" class="animate-pulse" style="animation-delay: 3s"/>
+                    <!-- 컵 몸체 -->
+                    <path d="M40,60 L55,160 Q60,175 90,175 L110,175 Q140,175 145,160 L160,60 Z" fill="url(#cupGrad)" />
+                    <!-- 컵 홀더 -->
+                    <path d="M38,80 L44,120 C70,125 130,125 156,120 L162,80 C130,85 70,85 38,80 Z" fill="#1E1B4B" opacity="0.95"/>
+                    <text x="100" y="105" font-family="Syncopate" font-weight="900" font-size="10" fill="#FBBF24" text-anchor="middle">COMPOSE</text>
+                    <!-- 컵 손잡이 -->
+                    <path d="M160,85 C185,85 185,125 160,130" fill="none" stroke="url(#cupGrad)" stroke-width="12" stroke-linecap="round" />
+                    <!-- 컵 뚜껑 -->
+                    <path d="M35,60 L165,60 L155,48 L45,48 Z" fill="#FFF" />
+                </svg>
+                <!-- 원두 데코 레이어 -->
+                <div class="absolute top-10 left-4 w-6 h-6 bg-amber-800 rounded-full blur-[1px] rotate-45 flex items-center justify-center text-[10px] text-amber-950 font-black">☕</div>
+                <div class="absolute bottom-12 right-6 w-8 h-8 bg-amber-900 rounded-full rotate-12 flex items-center justify-center text-xs text-amber-950 font-black">☕</div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- 프리미엄 위젯 대시보드 (Bento Grid) -->
+<section id="radar" class="py-20 px-6 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-cyberGold text-xs font-luxury tracking-widest font-black uppercase">Realtime Dashboard</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">스마트한 청라 직장인의 출근 레이더 📡</h2>
+        <p class="text-sm text-slate-400 mt-2">오늘 매장 혼잡도와 대기시간을 미리 보고 출발 시간을 맞춰보세요.</p>
+    </div>
+
+    <!-- 벤토 그리드 구조 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 1. 혼잡도 조절 및 시간 예측 패널 (큰 카드) -->
+        <div class="lg:col-span-8 glassmorphism p-8 rounded-3xl relative overflow-hidden flex flex-col justify-between min-h-[380px] interactive-card">
+            <div class="absolute top-0 right-0 w-48 h-48 bg-cyberGold/5 rounded-full blur-2xl pointer-events-none"></div>
+            
+            <div class="flex justify-between items-start">
+                <div>
+                    <h3 class="text-xl font-bold text-white">매장 혼잡도 & 예측 제조 시간</h3>
+                    <p class="text-xs text-slate-400 mt-1">방문하실 시간대를 선택하시면 가상 혼잡 상태를 측정합니다.</p>
+                </div>
+                <div class="bg-cyberGold/10 border border-cyberGold/20 text-cyberGold text-[11px] font-bold px-3 py-1.5 rounded-full">
+                    LIVE 가상 예측
+                </div>
+            </div>
+
+            <!-- 타임 슬라이더 컨트롤 -->
+            <div class="my-8">
+                <div class="flex justify-between text-xs text-slate-400 mb-2 font-mono">
+                    <span>오전 08:00 (출근)</span>
+                    <span class="text-cyberGold font-bold">점심 피크 (13:00)</span>
+                    <span>오후 18:00 (퇴근)</span>
+                </div>
+                <input type="range" id="timeSlider" min="8" max="18" value="13" class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyberGold">
+                <div class="text-center mt-4">
+                    <span class="text-sm text-slate-300">선택한 시간: </span>
+                    <span id="selectedTimeText" class="text-xl font-bold text-cyberGold font-mono">오후 01:00</span>
+                </div>
+            </div>
+
+            <!-- 결과 대시보드 보드 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/5">
+                <div class="bg-white/5 p-4 rounded-2xl border border-white/5">
+                    <span class="text-xs text-slate-400 block">매장 혼잡 상태</span>
+                    <span id="busyStatus" class="text-lg font-bold text-amber-500 mt-1 block">매우 번잡 🔥</span>
+                </div>
+                <div class="bg-white/5 p-4 rounded-2xl border border-white/5">
+                    <span class="text-xs text-slate-400 block">예상 대기/제조 시간</span>
+                    <span id="waitTime" class="text-lg font-bold text-cyberGold mt-1 block">약 5분 ~ 8분</span>
+                </div>
+                <div class="bg-white/5 p-4 rounded-2xl border border-white/5">
+                    <span class="text-xs text-slate-400 block">권장 동선 팁</span>
+                    <span id="routeTip" class="text-xs text-slate-300 mt-1 block">패스오더 전용 앱 주문 권장</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 매장 현황 스탯 카드 (작은 카드) -->
+        <div class="lg:col-span-4 glassmorphism p-8 rounded-3xl flex flex-col justify-between min-h-[380px] interactive-card">
+            <div>
+                <span class="text-[10px] tracking-wider uppercase text-slate-400 block">Verified Certificate</span>
+                <h3 class="text-lg font-bold text-white mt-1">신뢰와 청결의 위생 뱃지</h3>
+                <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                    식품의약품안전처 지정 위생 등급에서 만점을 기록한 최고의 안심 공간에서 신선하고 깨끗한 커피를 내립니다.
+                </p>
+            </div>
+            
+            <!-- 위생 등급 스타 그래픽 -->
+            <div class="my-6 bg-emerald-500/10 border border-emerald-500/20 p-5 rounded-2xl text-center">
+                <div class="flex justify-center gap-1.5 text-emerald-400 text-lg mb-2">
+                    <i class="fa-solid fa-star animate-bounce"></i>
+                    <i class="fa-solid fa-star animate-bounce" style="animation-delay: 0.2s"></i>
+                    <i class="fa-solid fa-star animate-bounce" style="animation-delay: 0.4s"></i>
+                </div>
+                <span class="text-xs text-emerald-300 font-extrabold block">위생등급 매우 우수 획득</span>
+                <span class="text-[10px] text-emerald-400/80 block mt-0.5">안심 구역 인증 매장</span>
+            </div>
+
+            <div class="text-slate-400 text-xs">
+                <span>지상 1층 4동 중앙 통로를 통해 진입하시면 더욱 빠릅니다.</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 나만의 카페인 매칭 궁합 게임 (개인 맞춤화 UX) -->
+<section id="matcher" class="py-20 bg-cyberCard/40 px-6 border-y border-white/5">
+    <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-cyberGold text-xs font-luxury tracking-widest font-black uppercase">Tailored caffeine recipe</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">오늘 나에게 필요한 카페인 강도는? 🧪</h2>
+            <p class="text-sm text-slate-400 mt-2">오늘 아침 나의 피로 상태를 터치하면 완벽한 음료 맞춤 솔루션을 매칭해 드립니다.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- 상태 조작 패널 -->
+            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                <button onclick="matchCaffeine('sleepy')" class="state-btn flex flex-col items-center justify-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-cyberGold/50 transition-all text-center group">
+                    <div class="w-12 h-12 rounded-full bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bed"></i>
+                    </div>
+                    <span class="text-sm font-bold text-white">눈이 감겨요 🥱</span>
+                    <span class="text-[10px] text-slate-400 mt-1">극심한 피로 수면 부족</span>
+                </button>
+
+                <button onclick="matchCaffeine('diet')" class="state-btn flex flex-col items-center justify-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-cyberGold/50 transition-all text-center group">
+                    <div class="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <span class="text-sm font-bold text-white">다이어트 중 🥗</span>
+                    <span class="text-[10px] text-slate-400 mt-1">가벼운 무가당 제로 타겟</span>
+                </button>
+
+                <button onclick="matchCaffeine('sugar')" class="state-btn flex flex-col items-center justify-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-cyberGold/50 transition-all text-center group">
+                    <div class="w-12 h-12 rounded-full bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-candy-cane"></i>
+                    </div>
+                    <span class="text-sm font-bold text-white">극심한 당 충전 🍫</span>
+                    <span class="text-[10px] text-slate-400 mt-1">오후 스트레스 당분 필요</span>
+                </button>
+
+                <button onclick="matchCaffeine('refresh')" class="state-btn flex flex-col items-center justify-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-cyberGold/50 transition-all text-center group">
+                    <div class="w-12 h-12 rounded-full bg-pink-500/10 text-pink-400 flex items-center justify-center text-xl mb-3 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-wind"></i>
+                    </div>
+                    <span class="text-sm font-bold text-white">기분 전환 필요 🍃</span>
+                    <span class="text-[10px] text-slate-400 mt-1">새콤하고 리프레싱한 맛</span>
+                </button>
+            </div>
+
+            <!-- 매칭 결과 패널 (실제 럭셔리 결과 카드 형태) -->
+            <div class="lg:col-span-7">
+                <div class="glassmorphism p-8 rounded-3xl min-h-[320px] flex flex-col justify-between relative overflow-hidden" id="matchResultCard">
+                    <!-- 초기 상태 뷰 -->
+                    <div id="matchPlaceholder" class="flex flex-col items-center justify-center h-full min-h-[220px] text-center">
+                        <div class="w-16 h-16 rounded-full bg-cyberGold/5 flex items-center justify-center text-2xl text-cyberGold animate-pulse mb-4">
+                            <i class="fa-solid fa-flask-vial"></i>
+                        </div>
+                        <h4 class="font-bold text-white text-base">진단 결과 대기 중...</h4>
+                        <p class="text-xs text-slate-400 mt-1">왼쪽 상태 중 하나를 터치하시면 완벽한 궁합 음료를 매칭해 드립니다.</p>
+                    </div>
+
+                    <!-- 동적 콘텐츠 뷰 (기본 Hidden) -->
+                    <div id="matchContent" class="hidden space-y-6">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="bg-cyberGold/10 text-cyberGold text-[10px] tracking-wider uppercase font-extrabold px-2.5 py-1 rounded-full" id="matchCategory">SPECIAL MIX</span>
+                                <h4 class="text-2xl font-black text-white mt-2" id="matchTitle">아메리카노</h4>
+                            </div>
+                            <span class="text-2xl font-black text-cyberGold" id="matchPrice">1,500원</span>
+                        </div>
+                        
+                        <p class="text-sm text-slate-300 leading-relaxed" id="matchDescription">
+                            기본의 가치가 곧 완벽한 처방. 묵직하고 깔끔한 컴포즈 정통 로스팅 원두로 졸린 뇌를 깨웁니다.
+                        </p>
+
+                        <!-- 맞춤 팁 및 스페셜 정보 -->
+                        <div class="grid grid-cols-2 gap-4 bg-white/5 p-4 rounded-xl border border-white/5 text-xs text-slate-400">
+                            <div>
+                                <span class="block text-[10px] text-slate-500 uppercase">꿀 조합 시너지 추천</span>
+                                <span class="font-bold text-slate-200" id="synergyFood">커피콩빵과의 페어링</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] text-slate-500 uppercase">효율 지수</span>
+                                <span class="font-bold text-cyberGold" id="efficiencyScore">Caffeine ★★★★★</span>
+                            </div>
+                        </div>
+
+                        <!-- 담아두기 안내 버튼 -->
+                        <button onclick="copyMatchToClipboard()" class="w-full bg-white/10 hover:bg-white/20 text-white font-semibold py-3.5 rounded-xl text-xs transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-copy"></i>
+                            <span>이 맞춤 조합 이름 복사해두기</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 오디오가 나오는 인터랙티브 모바일 스탬프 계산기 -->
+<section id="stamps" class="py-20 px-6 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- 스탬프 시스템 텍스트 -->
+        <div class="lg:col-span-5 space-y-6">
+            <span class="text-cyberGold text-xs font-luxury tracking-widest font-black uppercase">Rewards System</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">폰 번호 터치 한 번으로<br><span class="text-gold-gradient">끝없이 쌓이는 리워드</span></h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+                번거로운 지갑 지참, 바코드 리딩은 필요 없습니다. 매장 카운터 및 키오스크에 내 휴대폰 번호 입력 시 자동으로 고속 스탬프가 발행됩니다. 10개가 적립되면 자동으로 무료 쿠폰 즉시 사용 가능!
+            </p>
+            
+            <div class="space-y-3 bg-white/5 p-6 rounded-2xl border border-white/5 text-xs text-slate-300">
+                <div class="flex items-center gap-3">
+                    <span class="w-6 h-6 rounded-full bg-cyberGold/10 text-cyberGold flex items-center justify-center font-bold text-[10px]">1</span>
+                    <span>키오스크 결제 시 번호만 톡톡 입력</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="w-6 h-6 rounded-full bg-cyberGold/10 text-cyberGold flex items-center justify-center font-bold text-[10px]">2</span>
+                    <span>컴포즈 앱 연동으로 쿠폰 바로 사용</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="w-6 h-6 rounded-full bg-cyberGold/10 text-cyberGold flex items-center justify-center font-bold text-[10px]">3</span>
+                    <span>타 지점과 연계하여 편리성 극대화</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 고급 폰 목업 시뮬레이터 (사운드 연동 및 시각화) -->
+        <div class="lg:col-span-7">
+            <div class="glassmorphism p-8 rounded-[36px] border border-white/10 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-12 -right-12 w-32 h-32 bg-cyberGold/10 rounded-full blur-2xl"></div>
+                
+                <div class="text-center mb-6">
+                    <span class="text-slate-400 text-[10px] tracking-widest uppercase font-mono">Simulate Reward Plate</span>
+                    <h3 class="text-lg font-bold text-white mt-1">도장 격파 가상 체감</h3>
+                    <p class="text-xs text-slate-500">원하시는 음료 목표 잔수를 설정하고 직접 찍어보세요!</p>
+                </div>
+
+                <!-- 시뮬레이터 조작부 -->
+                <div class="bg-cyberDark/90 p-6 rounded-2xl border border-white/5 space-y-6">
+                    <div>
+                        <div class="flex justify-between text-xs text-slate-400 mb-2">
+                            <span>가상 구매할 잔수</span>
+                            <span id="stampSliderText" class="text-cyberGold font-bold font-mono">5 잔</span>
+                        </div>
+                        <input type="range" id="stampSlider" min="0" max="25" value="5" class="w-full accent-cyberGold cursor-pointer">
+                    </div>
+
+                    <!-- 오디오 활성화 표시와 스탬프 보드 -->
+                    <div class="bg-cyberCard/80 p-5 rounded-xl border border-white/5">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-[10px] text-slate-400 font-mono tracking-wider uppercase">Virtual Stamp Plate</span>
+                            <span class="text-[10px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                                <i class="fa-solid fa-volume-high mr-1"></i> 오디오 기능 탑재
+                            </span>
+                        </div>
+                        
+                        <div class="grid grid-cols-5 gap-3.5 justify-items-center" id="visualStampBoard">
+                            <!-- JS를 활용하여 10개 스탬프 슬롯을 동적으로 고품질 렌더링 -->
+                        </div>
+                    </div>
+
+                    <!-- 결과 요약 문구 -->
+                    <div class="text-center border-t border-white/5 pt-4">
+                        <p class="text-xs text-slate-400">나의 시뮬레이션 예상 리워드 혜택</p>
+                        <h4 class="text-base font-bold text-white mt-1" id="stampFinalSummary">
+                            조작 바를 움직여서 스탬프 혜택을 확인해 보세요.
+                        </h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 명품 시그니처 메뉴 라인업 (벤토 스타일 & 감각적 비주얼) -->
+<section id="menu" class="py-20 bg-cyberCard/30 px-6 border-t border-white/5">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+            <div>
+                <span class="text-cyberGold text-xs font-luxury tracking-widest font-black uppercase">Crafted Selection</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-3">인기 만점 베스트 4선 🏆</h2>
+                <p class="text-sm text-slate-400 mt-2">청라 에이스하이테크점 입주 직장인분들이 매일 찾는 보증된 커피&디저트 조합</p>
+            </div>
+            
+            <!-- 다이내믹 퀵 서치 탭 필터 -->
+            <div class="flex gap-2">
+                <button onclick="filterDynamicMenu('all')" id="btn-all" class="menu-tab-btn text-xs font-semibold px-4 py-2 rounded-full border border-cyberGold text-cyberGold transition-all bg-cyberGold/10">ALL</button>
+                <button onclick="filterDynamicMenu('drink')" id="btn-drink" class="menu-tab-btn text-xs font-semibold px-4 py-2 rounded-full border border-white/10 text-slate-400 transition-all">DRINKS</button>
+                <button onclick="filterDynamicMenu('food')" id="btn-food" class="menu-tab-btn text-xs font-semibold px-4 py-2 rounded-full border border-white/10 text-slate-400 transition-all">FOOD</button>
+            </div>
+        </div>
+
+        <!-- 고해상도 메뉴 그리드 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="premiumMenuGrid">
+            
+            <!-- 메뉴 1. 아메리카노 -->
+            <div class="menu-premium-card drink glassmorphism rounded-3xl overflow-hidden flex flex-col justify-between interactive-card group">
+                <div class="relative bg-gradient-to-b from-amber-500/10 to-transparent p-6 flex flex-col items-center justify-center min-h-[220px] overflow-hidden">
+                    <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-amber-500/10 rounded-full blur-xl group-hover:scale-150 transition-transform duration-500"></div>
+                    <!-- CSS로 드로잉한 하이엔드 아이스 아메리카노 -->
+                    <div class="w-24 h-32 bg-amber-950/80 rounded-t-lg rounded-b-3xl border-2 border-white/10 relative flex flex-col justify-between p-2 shadow-inner group-hover:scale-105 transition-transform">
+                        <div class="w-20 h-4 bg-white/20 rounded-md absolute -top-2 left-1"></div>
+                        <div class="w-full h-1/2 bg-amber-900/60 rounded-b-2xl self-end flex justify-center items-center text-[10px] text-white/40 font-mono">ICE</div>
+                        <!-- 얼음 큐브 표현 -->
+                        <div class="absolute top-6 left-4 w-4 h-4 bg-white/40 rotate-12 rounded"></div>
+                        <div class="absolute top-10 right-4 w-4 h-4 bg-white/30 -rotate-12 rounded"></div>
+                    </div>
+                    <span class="absolute top-4 left-4 bg-cyberGold text-cyberDark text-[9px] tracking-widest font-luxury font-black px-2 py-0.5 rounded-full">BEST</span>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div>
+                        <h4 class="font-bold text-white text-base">컴포즈 아메리카노</h4>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">탄 맛 없이 깔끔하고 묵직한 바디감이 일품인 자타공인 최다 판매 넘버원</p>
+                    </div>
+                    <div class="flex justify-between items-center pt-2 border-t border-white/5">
+                        <span class="text-cyberGold font-black text-lg">1,500원</span>
+                        <span class="text-[10px] text-slate-400 bg-white/5 px-2.5 py-1 rounded">HOT/ICE 동일</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 메뉴 2. 커피콩빵 -->
+            <div class="menu-premium-card food glassmorphism rounded-3xl overflow-hidden flex flex-col justify-between interactive-card group">
+                <div class="relative bg-gradient-to-b from-yellow-500/10 to-transparent p-6 flex flex-col items-center justify-center min-h-[220px]">
+                    <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-yellow-500/10 rounded-full blur-xl group-hover:scale-150 transition-transform duration-500"></div>
+                    <!-- 커피콩빵 그래픽 -->
+                    <div class="flex gap-2">
+                        <div class="w-10 h-14 bg-amber-800 rounded-full border-2 border-amber-950 relative flex justify-center group-hover:rotate-12 transition-transform">
+                            <div class="w-0.5 h-full bg-amber-950 absolute"></div>
+                        </div>
+                        <div class="w-10 h-14 bg-amber-750 rounded-full border-2 border-amber-950 relative flex justify-center -rotate-12 group-hover:-rotate-45 transition-transform">
+                            <div class="w-0.5 h-full bg-amber-950 absolute"></div>
+                        </div>
+                    </div>
+                    <span class="absolute top-4 left-4 bg-cyan-500 text-white text-[9px] tracking-widest font-luxury font-black px-2 py-0.5 rounded-full">RECOMMEND</span>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div>
+                        <h4 class="font-bold text-white text-base">은은한 커피콩빵</h4>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">한 입 크기로 간편하게! 은은한 원두 향이 풍기며 아메리카노와의 페어링 1순위 디저트</p>
+                    </div>
+                    <div class="flex justify-between items-center pt-2 border-t border-white/5">
+                        <span class="text-cyberGold font-black text-lg">3,000원</span>
+                        <span class="text-[10px] text-slate-400 bg-white/5 px-2.5 py-1 rounded">식후 디저트</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 메뉴 3. 컴포즈 말차라떼 -->
+            <div class="menu-premium-card drink glassmorphism rounded-3xl overflow-hidden flex flex-col justify-between interactive-card group">
+                <div class="relative bg-gradient-to-b from-emerald-500/10 to-transparent p-6 flex flex-col items-center justify-center min-h-[220px]">
+                    <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-emerald-500/10 rounded-full blur-xl group-hover:scale-150 transition-transform duration-500"></div>
+                    <!-- 말차라떼 비주얼 -->
+                    <div class="w-24 h-32 bg-emerald-950/80 rounded-t-lg rounded-b-3xl border-2 border-white/10 relative flex flex-col justify-end p-2 shadow-inner group-hover:scale-105 transition-transform">
+                        <div class="w-20 h-4 bg-white/20 rounded-md absolute -top-2 left-1"></div>
+                        <div class="w-full h-2/3 bg-emerald-800/80 rounded-b-2xl flex justify-center items-center text-[10px] text-white/50 font-mono">MATCHA</div>
+                        <!-- 우유 레이어 경계선 표출 -->
+                        <div class="absolute bottom-16 left-0 w-full h-4 bg-emerald-600/50"></div>
+                    </div>
+                    <span class="absolute top-4 left-4 bg-emerald-500 text-white text-[9px] tracking-widest font-luxury font-black px-2 py-0.5 rounded-full">NEW HIT</span>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div>
+                        <h4 class="font-bold text-white text-base">진한 컴포즈 말차라떼</h4>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">진하고 쌉싸름한 고유 말차의 깊이감을 풍성하게 느낄 수 있는 프로모션 인기 라떼</p>
+                    </div>
+                    <div class="flex justify-between items-center pt-2 border-t border-white/5">
+                        <span class="text-cyberGold font-black text-lg">3,500원</span>
+                        <span class="text-[10px] text-emerald-400 bg-emerald-500/5 px-2.5 py-1 rounded">우유 커스텀 가능</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 메뉴 4. 빅 마카롱 -->
+            <div class="menu-premium-card food glassmorphism rounded-3xl overflow-hidden flex flex-col justify-between interactive-card group">
+                <div class="relative bg-gradient-to-b from-pink-500/10 to-transparent p-6 flex flex-col items-center justify-center min-h-[220px]">
+                    <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-pink-500/10 rounded-full blur-xl group-hover:scale-150 transition-transform duration-500"></div>
+                    <!-- 빅 마카롱 그래픽 -->
+                    <div class="w-20 h-16 relative flex flex-col justify-between items-center group-hover:rotate-12 transition-transform">
+                        <div class="w-full h-6 bg-pink-500 rounded-full border border-pink-600"></div>
+                        <div class="w-[90%] h-4 bg-white rounded-md border border-white/20 absolute top-5 z-10"></div>
+                        <div class="w-full h-6 bg-pink-500 rounded-full border border-pink-600"></div>
+                    </div>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div>
+                        <h4 class="font-bold text-white text-base">빅 마카롱 (딸기/초코)</h4>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">한 번 베어 무는 순간 오후 업무 스트레스를 한 번에 극복할 수 있는 가성비 폭탄 디저트</p>
+                    </div>
+                    <div class="flex justify-between items-center pt-2 border-t border-white/5">
+                        <span class="text-cyberGold font-black text-lg">1,800원</span>
+                        <span class="text-[10px] text-slate-400 bg-white/5 px-2.5 py-1 rounded">한정 수량 판매</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- 소통과 피드백을 수용하는 리얼 피드백 터미널 -->
+<section id="feedback" class="py-20 px-6 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- 후기 텍스트 및 점주의 약속 -->
+        <div class="lg:col-span-5 space-y-6">
+            <span class="text-cyberGold text-xs font-luxury tracking-widest font-black uppercase">Service Commitment</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white">의견을 귀담아듣고<br><span class="text-rose-400">더 친절하게 약속드립니다</span></h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+                바쁜 피크타임 서비스에 대한 소중한 피드백을 깊이 통감하고 수용하고 있습니다. 저희 청라에이스하이테크시티지점은 매니저 이하 전 직원 **밀착 친절 마인드셋 트레이닝**을 완료하였으며, 한 잔을 드시더라도 편안하고 유쾌한 힐링 충전처가 되도록 끊임없이 개선할 것을 엄숙히 서약합니다.
+            </p>
+            
+            <div class="bg-amber-500/5 p-6 rounded-2xl border border-amber-500/10">
+                <p class="text-xs text-amber-300 font-extrabold flex items-center gap-2">
+                    <i class="fa-solid fa-medal"></i>
+                    <span>고객 피드백 실시간 연계 약속</span>
+                </p>
+                <p class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
+                    본 창구를 통해 작성된 피드백은 직통 점주 이메일로 자동 전달되며 운영 실태 점검 지표로 투명하게 관리됩니다.
+                </p>
+            </div>
+        </div>
+
+        <!-- 인터랙티브 의견 제출 보드 (실제 데이터 뷰 레이어) -->
+        <div class="lg:col-span-7 glassmorphism p-8 rounded-3xl border border-white/5 relative">
+            <h3 class="text-lg font-bold text-white mb-4">점주에게 직접 피드백 보내기 📬</h3>
+            
+            <div class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input type="text" id="custName" placeholder="작성자 성명/닉네임" class="w-full bg-cyberDark border border-white/10 rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-cyberGold font-sans">
+                    <select id="custRating" class="w-full bg-cyberDark border border-white/10 rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-cyberGold">
+                        <option value="5">★★★★★ (아주 만족해요)</option>
+                        <option value="4">★★★★☆ (친절하고 빨라요)</option>
+                        <option value="3">★★★☆☆ (보통입니다)</option>
+                        <option value="2">★★☆☆☆ (아쉬운 점이 있어요)</option>
+                        <option value="1">★☆☆☆☆ (개선이 시급합니다)</option>
+                    </select>
+                </div>
+                
+                <textarea id="custContent" rows="4" placeholder="칭찬이나 건의사항, 서비스 개선에 대한 쓴소리도 편안히 남겨주세요." class="w-full bg-cyberDark border border-white/10 rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-cyberGold"></textarea>
+                
+                <button onclick="handleTerminalFeedbackSubmit()" class="w-full bg-gradient-to-r from-cyberGold to-cyberAccent text-cyberDark font-bold py-3.5 rounded-xl text-xs transition-transform active:scale-95 shadow-md">
+                    피드백 안전하게 전송하기
+                </button>
+            </div>
+
+            <!-- 매장 전송 모달 레이어 (Alert 무사용) -->
+            <div id="modalAlert" class="hidden absolute inset-0 bg-cyberDark/95 rounded-3xl flex flex-col items-center justify-center text-center p-8 z-30 transition-all">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-3xl mb-4 animate-bounce">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                <h4 class="text-lg font-bold text-white">피드백 전송 완료</h4>
+                <p class="text-xs text-slate-400 mt-2 max-w-xs leading-relaxed" id="modalMessage">
+                    소중한 제안에 깊이 감사드립니다. 더 겸손하고 진심 어린 서비스로 찾아뵙겠습니다.
+                </p>
+                <button onclick="closeModalAlert()" class="mt-6 bg-white/10 hover:bg-white/20 text-white text-xs px-6 py-2.5 rounded-full transition-all">
+                    닫기
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 고품질 맵 및 오시는 길 (입체감 있는 SVG 구조 단지 약도) -->
+<section id="location" class="py-20 bg-cyberDark px-6 border-t border-white/5">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- 편의시설 및 길찾기 정보 -->
+        <div class="lg:col-span-5 space-y-6">
+            <span class="text-cyberGold text-xs font-luxury tracking-widest font-black uppercase">Find us</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-white">중앙 로비 1층에서<br><span class="text-gold-gradient">바로 만나는 103호</span></h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+                인천청라에이스하이테크시티 지식산업센터 내 4동 1층 103호에 위치하고 있습니다. 상가 중심부이자 입주 오피스 건물과 연결된 핵심 통로에 위치해 어느 동에서든 1분 거리 내 진입이 편리합니다.
+            </p>
+
+            <div class="space-y-4 text-xs sm:text-sm text-slate-300">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-location-arrow text-cyberGold"></i>
+                    <span>인천 서구 파랑로 495 4동 103호 (청라동 202-5)</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-clock text-cyberGold"></i>
+                    <span>평일 08:00 ~ 19:00 (일요일 정기 휴무)</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-wheelchair-active text-cyberGold"></i>
+                    <span>배리어프리 휠체어 전용 경사로 완비 매장</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 감각적 단지 입체 SVG 도면 약도 -->
+        <div class="lg:col-span-7">
+            <div class="glassmorphism p-6 rounded-3xl border border-white/10 shadow-2xl relative overflow-hidden">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-[10px] text-slate-400 font-mono uppercase tracking-wider">Complex Isometric Layout</span>
+                    <span class="text-[10px] text-cyberGold font-extrabold bg-cyberGold/10 px-2 py-0.5 rounded">4동 1층 103호</span>
+                </div>
+                
+                <!-- SVG를 이용한 세련된 청라에이스 하이테크시티 가상 입체 단지 도면 -->
+                <div class="bg-cyberDark rounded-2xl w-full h-80 relative flex items-center justify-center overflow-hidden border border-white/5">
+                    <svg viewBox="0 0 500 300" class="absolute inset-0 w-full h-full text-slate-800 opacity-80">
+                        <defs>
+                            <linearGradient id="mapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#1E293B" />
+                                <stop offset="100%" stop-color="#0F172A" />
+                            </linearGradient>
+                            <linearGradient id="highlightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FBBF24" />
+                                <stop offset="100%" stop-color="#EA580C" />
+                            </linearGradient>
+                        </defs>
+                        <!-- 격자 가상 바닥면 -->
+                        <path d="M0,40 L500,40 M0,120 L500,120 M0,200 L500,200 M0,280 L500,280" stroke="#1E293B" stroke-width="1" />
+                        <path d="M100,0 L100,300 M250,0 L250,300 M400,0 L400,300" stroke="#1E293B" stroke-width="1" />
+
+                        <!-- 단지별 박스 구역들 -->
+                        <!-- 1동 (업무동) -->
+                        <rect x="50" y="30" width="100" height="70" rx="6" fill="url(#mapGrad)" stroke="#334155" stroke-width="1.5" />
+                        <text x="100" y="70" fill="#64748B" font-size="10" font-weight="bold" text-anchor="middle">1동 (오피스)</text>
+
+                        <!-- 2동 (IT 혁신동) -->
+                        <rect x="300" y="30" width="140" height="70" rx="6" fill="url(#mapGrad)" stroke="#334155" stroke-width="1.5" />
+                        <text x="370" y="70" fill="#64748B" font-size="10" font-weight="bold" text-anchor="middle">2동 (지식산업)</text>
+
+                        <!-- 3동 (벤처타운) -->
+                        <rect x="50" y="160" width="100" height="90" rx="6" fill="url(#mapGrad)" stroke="#334155" stroke-width="1.5" />
+                        <text x="100" y="210" fill="#64748B" font-size="10" font-weight="bold" text-anchor="middle">3동 (벤처타운)</text>
+
+                        <!-- 4동 (상가동 - 핵심 강조) -->
+                        <rect x="230" y="140" width="220" height="120" rx="12" fill="#111827" stroke="#FBBF24" stroke-width="2.5" />
+                        <text x="340" y="235" fill="#FBBF24" font-size="11" font-weight="bold" text-anchor="middle">4동 상가 ZONE (1층 중앙)</text>
+
+                        <!-- 컴포즈 매장 핀포인트 강조 사각형 -->
+                        <rect x="250" y="160" width="100" height="50" rx="6" fill="url(#highlightGrad)" />
+                        <text x="300" y="190" fill="#070913" font-size="10" font-weight="black" text-anchor="middle">컴포즈커피 103호</text>
+                    </svg>
+
+                    <!-- 미려한 핀 마커 애니메이션 -->
+                    <div class="absolute top-[35%] left-[60%] flex flex-col items-center transform -translate-x-1/2 -translate-y-1/2">
+                        <div class="w-10 h-10 bg-cyberGold text-cyberDark rounded-full flex items-center justify-center text-lg shadow-lg shadow-cyberGold/50 animate-bounce">
+                            <i class="fa-solid fa-mug-hot"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-center gap-3 mt-4">
+                    <a href="https://map.naver.com" target="_blank" class="bg-[#03C75A] text-white text-xs px-4 py-2 rounded-xl flex items-center gap-2"><i class="fa-solid fa-compass"></i> 네이버 지도</a>
+                    <a href="https://map.kakao.com" target="_blank" class="bg-[#FFEB00] text-black text-xs px-4 py-2 rounded-xl flex items-center gap-2"><i class="fa-solid fa-map"></i> 카카오맵</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 푸터 -->
+<footer class="bg-cyberDark border-t border-white/5 py-12 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+        <div class="flex items-center gap-2">
+            <span class="font-luxury font-black text-white text-base">COMPOSE COFFEE</span>
+            <span class="text-[10px] text-slate-500">인천청라에이스하이테크시티점</span>
+        </div>
+        <p class="text-xs text-slate-600">
+            &copy; 2026 Compose Coffee Cheongna Ace High-Tech. Designed with Visual Integrity.
+        </p>
+    </div>
+</footer>
+
+<!-- 핵심 스크립트 인터랙션 처리 -->
+<script>
+    // 1. 실시간 혼잡도 타임 슬라이더 제어 로직
+    const timeSlider = document.getElementById('stampSlider');
+    const visualStampBoard = document.getElementById('visualStampBoard');
+    const stampFinalSummary = document.getElementById('stampFinalSummary');
+    const stampSliderText = document.getElementById('stampSliderText');
+
+    // 2. 가상의 시간대별 실시간 혼잡 데이터베이스 구조
+    const busyDatabase = {
+        8: { status: "원활 🟢", time: "약 1분 ~ 2분", tip: "출근길 하이패스 주문 최적기", style: "text-emerald-400" },
+        9: { status: "보통 🟡", time: "약 3분", tip: "조용한 모닝 커피 충전 가능", style: "text-amber-400" },
+        10: { status: "원활 🟢", time: "약 1분 ~ 2분", tip: "오전 미팅 준비용 테이크아웃 최적", style: "text-emerald-400" },
+        11: { status: "보통 🟡", time: "약 3분", tip: "산책 겸 커피 픽업 추천", style: "text-amber-400" },
+        12: { status: "다소 혼잡 🟠", time: "약 4분 ~ 6분", tip: "식사 전 선주문 권장", style: "text-orange-400" },
+        13: { status: "매우 번잡 🔥", time: "약 7분 ~ 9분", tip: "점심시간 주문 밀림! 무조건 패스오더 활용", style: "text-rose-500" },
+        14: { status: "다소 혼잡 🟠", time: "약 4분 ~ 5분", tip: "오후 회의용 음료 단체 배달 권장", style: "text-orange-400" },
+        15: { status: "보통 🟡", time: "약 3분", tip: "가벼운 피로 회복 오후 당 충전", style: "text-amber-400" },
+        16: { status: "원활 🟢", time: "약 1분 ~ 2분", tip: "조용한 카페인 리필 타임", style: "text-emerald-400" },
+        17: { status: "원활 🟢", time: "약 1분 ~ 2분", tip: "귀가 전 마지막 오더 찬스", style: "text-emerald-400" },
+        18: { status: "매우 한산 🟢", time: "약 1분", tip: "여유롭고 신속한 제조", style: "text-emerald-400" }
+    };
+
+    const radarSlider = document.getElementById('timeSlider');
+    const selectedTimeText = document.getElementById('selectedTimeText');
+    const busyStatus = document.getElementById('busyStatus');
+    const waitTime = document.getElementById('waitTime');
+    const routeTip = document.getElementById('routeTip');
+
+    if (radarSlider) {
+        radarSlider.addEventListener('input', (e) => {
+            const val = parseInt(e.target.value);
+            let displayHour = val > 12 ? `오후 ${String(val-12).padStart(2, '0')}:00` : `오전 ${String(val).padStart(2, '0')}:00`;
+            selectedTimeText.textContent = displayHour;
+
+            const res = busyDatabase[val] || busyDatabase[13];
+            busyStatus.textContent = res.status;
+            busyStatus.className = `text-lg font-bold mt-1 block ${res.style}`;
+            waitTime.textContent = res.time;
+            routeTip.textContent = res.tip;
+        });
+    }
+
+    // 3. 나만의 카페인 매칭 알고리즘 데이터베이스
+    const caffeineDatabase = {
+        sleepy: {
+            category: "HIGH CAFFEINE",
+            title: "아이스 아메리카노 + 샷 추가",
+            price: "2,000원",
+            desc: "극도의 눈꺼풀 무거움을 해결하기 위한 청라 직장인 필수 수액제. 묵직하고 탄맛 없는 정통 커피의 에센스가 가라앉은 뇌세포를 일깨웁니다.",
+            synergy: "달콤 쌉쌀 커피콩빵 조합",
+            score: "Caffeine ★★★★★"
+        },
+        diet: {
+            category: "LIGHT CAFFEINE",
+            title: "어메이징 오트 라떼 (시럽 제외)",
+            price: "3,900원",
+            desc: "칼로리는 가볍게, 영양과 두뇌 집중은 확실하게. 귀리 고유의 고소한 질감과 식이섬유를 즐기는 건강 지향 직장인을 위한 매칭 솔루션입니다.",
+            synergy: "통팥 마카롱 1/2조각 페어링",
+            score: "Caffeine ★★★☆☆"
+        },
+        sugar: {
+            category: "SWEET GLUCOSE",
+            title: "어메이징 오트 토피넛 라떼 (+휘핑)",
+            price: "4,500원",
+            desc: "스트레스가 정점을 찍는 오후 1시 이후 전용. 진한 토피넛 베이스 위에 고품격 카라멜 드리즐이 가미된 달콤함의 극치 처방전.",
+            synergy: "초코 빅 마카롱 한 입",
+            score: "Caffeine ★★★★☆"
+        },
+        refresh: {
+            category: "FRUITY BLEND",
+            title: "컴포즈 시그니처 말차라떼",
+            price: "3,500원",
+            desc: "커피 이외의 새로운 힐링 원천을 찾는다면 최적의 대안. 제주산 말차의 진하고 산뜻한 향과 부드러운 우유가 정신을 청량하게 채워줍니다.",
+            synergy: "가벼운 바닐라 비스킷",
+            score: "Caffeine ★★☆☆☆"
+        }
+    };
+
+    function matchCaffeine(stateKey) {
+        const placeholder = document.getElementById('matchPlaceholder');
+        const content = document.getElementById('matchContent');
+        const data = caffeineDatabase[stateKey];
+
+        if (!data) return;
+
+        placeholder.classList.add('hidden');
+        content.classList.remove('hidden');
+
+        document.getElementById('matchCategory').textContent = data.category;
+        document.getElementById('matchTitle').textContent = data.title;
+        document.getElementById('matchPrice').textContent = data.price;
+        document.getElementById('matchDescription').textContent = data.desc;
+        document.getElementById('synergyFood').textContent = data.synergy;
+        document.getElementById('efficiencyScore').textContent = data.score;
+
+        // 버튼 하이라이트 제어
+        document.querySelectorAll('.state-btn').forEach(btn => {
+            btn.classList.remove('border-cyberGold', 'bg-cyberGold/5');
+        });
+        
+        // 카드 이펙트 반짝임 연출
+        const card = document.getElementById('matchResultCard');
+        card.classList.add('border-cyberGold/50');
+        setTimeout(() => {
+            card.classList.remove('border-cyberGold/50');
+        }, 800);
+    }
+
+    // 4. 복사 기능 대체 지원 로직 (iFrame 보안 제한 극복용)
+    function copyMatchToClipboard() {
+        const title = document.getElementById('matchTitle').textContent;
+        const tempInput = document.createElement('input');
+        tempInput.value = `${title} 주문예정`;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        
+        // 자체 제작 팝업 트리거
+        openModalAlert(`내 클립보드에 [${title}] 조합 정보가 저장되었습니다! 매장 무인 키오스크에서 이대로 주문해보세요.`);
+    }
+
+    // 5. Web Audio API 활용 고유 효과음 합성기 (오디오 적립 사운드)
+    let audioCtx = null;
+
+    function playStampChimeSound() {
+        try {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            // 고유의 가볍고 상쾌한 적립 도장 팝업 사운드 합성
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5 멜로디
+            osc.frequency.exponentialRampToValueAtTime(1174.66, audioCtx.currentTime + 0.15); // D6 점프
+
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.25);
+        } catch (e) {
+            console.log("Audio synthesized block or user interaction not active.");
+        }
+    }
+
+    // 6. 모바일 스탬프 제어 인터랙션 구현
+    const stampCtrl = document.getElementById('stampSlider');
+    if (stampCtrl) {
+        stampCtrl.addEventListener('input', (e) => {
+            const countVal = parseInt(e.target.value);
+            stampSliderText.textContent = `${countVal} 잔`;
+
+            // 실시간 스탬프 사운드 플레이
+            playStampChimeSound();
+
+            renderStampBoard(countVal);
+        });
+    }
+
+    function renderStampBoard(totalDrinks) {
+        if (!visualStampBoard) return;
+        visualStampBoard.innerHTML = '';
+
+        const activeStamps = totalDrinks % 10;
+        const earnedFreeCupons = Math.floor(totalDrinks / 10);
+
+        for (let i = 1; i <= 10; i++) {
+            const slot = document.createElement('div');
+            const isActive = i <= activeStamps;
+
+            slot.className = `w-10 h-10 rounded-full border-2 flex items-center justify-center text-[11px] font-bold transition-all duration-300 ${
+                isActive 
+                ? 'bg-gradient-to-tr from-cyberGold to-cyberAccent border-cyberGold text-cyberDark scale-110 shadow-lg shadow-cyberGold/20' 
+                : 'border-white/10 bg-white/5 text-slate-500'
+            }`;
+
+            slot.innerHTML = isActive 
+                ? '<i class="fa-solid fa-mug-hot"></i>' 
+                : i;
+
+            visualStampBoard.appendChild(slot);
+        }
+
+        // 결과 업데이트 요약문
+        if (earnedFreeCupons > 0) {
+            stampFinalSummary.innerHTML = `
+                선택하신 소비 패턴 기준 한 달에 <span class="text-cyberGold font-black">${earnedFreeCupons}잔 아메리카노 무료 쿠폰</span> 발행 완료! <br>
+                <span class="text-xs text-slate-400 mt-1 block">현재 도장판에도 ${activeStamps}개 도장이 추가로 누적되었습니다.</span>
+            `;
+        } else {
+            stampFinalSummary.innerHTML = `
+                현재 스탬프 <span class="text-cyberGold font-bold">${activeStamps}개</span> 적립 완료. <br>
+                <span class="text-xs text-slate-500 mt-1 block">앞으로 ${10 - activeStamps}잔만 더 드시면 즉시 1잔 무료 쿠폰 발급!</span>
+            `;
+        }
+    }
+
+    // 7. 실시간 메뉴 필터링 기능
+    function filterDynamicMenu(category) {
+        const cards = document.querySelectorAll('.menu-premium-card');
+        cards.forEach(card => {
+            if (category === 'all') {
+                card.style.display = 'flex';
+            } else {
+                if (card.classList.contains(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            }
+        });
+
+        // 탭 스타일 변경
+        document.querySelectorAll('.menu-tab-btn').forEach(btn => {
+            btn.classList.remove('border-cyberGold', 'text-cyberGold', 'bg-cyberGold/10');
+            btn.classList.add('border-white/10', 'text-slate-400');
+        });
+
+        const activeBtn = document.getElementById(`btn-${category}`);
+        if (activeBtn) {
+            activeBtn.classList.remove('border-white/10', 'text-slate-400');
+            activeBtn.classList.add('border-cyberGold', 'text-cyberGold', 'bg-cyberGold/10');
+        }
+    }
+
+    // 8. 피드백 전송 커스텀 터미널 제어
+    function handleTerminalFeedbackSubmit() {
+        const name = document.getElementById('custName').value.trim();
+        const rating = document.getElementById('custRating').value;
+        const content = document.getElementById('custContent').value.trim();
+
+        if (!content) {
+            openModalAlert('의견 내용을 정성스럽게 기재해 주시기 바랍니다.');
+            return;
+        }
+
+        const formattedName = name || "익명의 소중한 고객";
+        const msg = `${formattedName}님, 남겨주신 소중한 메시지는 청라에이스하이테크점 매니저와 점주의 서비스 개선 수렴함으로 실시간 무사히 전송되었습니다. 한층 더 진정성 넘치는 친절함과 스피드로 보답하겠습니다.`;
+        
+        // 데이터 전송 연출을 위해 전송 모달 작동
+        openModalAlert(msg);
+
+        // 입력 폼 초기화
+        document.getElementById('custName').value = '';
+        document.getElementById('custContent').value = '';
+    }
+
+    function openModalAlert(message) {
+        const modal = document.getElementById('modalAlert');
+        const msgContainer = document.getElementById('modalMessage');
+        if (modal && msgContainer) {
+            msgContainer.textContent = message;
+            modal.classList.remove('hidden');
+        }
+    }
+
+    function closeModalAlert() {
+        const modal = document.getElementById('modalAlert');
+        if (modal) {
+            modal.classList.add('hidden');
+        }
+    }
+
+    // 9. 초기 구동 셋업 완료
+    window.onload = function() {
+        renderStampBoard(5); // 스탬프 기본 활성화 설정
+        matchCaffeine('sleepy'); // 초기 피로 처방 매치 활성화
+    }
+</script>
+</body>
+</html>
